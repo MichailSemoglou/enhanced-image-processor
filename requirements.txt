@@ -1,5 +1,5 @@
 # Flexible dependency ranges live in pyproject.toml.
 # The versions below are pinned to what was verified in this repository's environment.
-opencv-python==4.14.0.94
+opencv-python==5.1.0.95
 numpy==2.2.6
 tqdm==4.67.1
