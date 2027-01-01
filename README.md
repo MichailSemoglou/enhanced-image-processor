@@ -40,7 +40,7 @@ Before/after previews of the bundled 1920x1280 sample photo for every supported 
 - OpenCV 4.14 or newer (below 6)
 - NumPy 2 or newer (below 3)
 - tqdm 4.67.1 or newer (below 5)
-- On macOS, the OpenCV 5.1 wheel requires macOS 15 or newer; on macOS 13 or 14, install `opencv-python==4.14.0.94` to use the prebuilt OpenCV 4.14 wheel
+- On macOS, the OpenCV 5.1 wheel requires macOS 15 or newer. On macOS 13 on Apple silicon and macOS 14, install `opencv-python==4.14.0.94` to use the prebuilt OpenCV 4.14 wheel; Intel macOS 13 has no prebuilt wheel in the supported range and requires building OpenCV from source
 
 ## Installation
 
@@ -65,7 +65,7 @@ cd enhanced-image-processor
 pip install .
 ```
 
-Both routes install OpenCV, NumPy, and tqdm from the dependency list in `pyproject.toml`. On macOS, this resolves the OpenCV 5.1 wheel, which requires macOS 15 or newer; on macOS 13 or 14, run `pip install opencv-python==4.14.0.94` before installing the package to stay on a prebuilt wheel.
+Both routes install OpenCV, NumPy, and tqdm from the dependency list in `pyproject.toml`. On macOS, this resolves the OpenCV 5.1 wheel, which requires macOS 15 or newer. On macOS 13 on Apple silicon and macOS 14, run `pip install opencv-python==4.14.0.94` before installing the package to stay on a prebuilt OpenCV 4.14 wheel. Intel macOS 13 has no prebuilt wheel in the supported range and requires building OpenCV from source.
 
 For development, install in editable mode with the dev extras (pytest, pytest-cov, ruff, mypy, bandit, build, twine, and pip-audit):
 
@@ -77,7 +77,7 @@ pip install -e ".[dev]"
 
 The local check gate (`./scripts/check.sh`) and CI run bandit over `image_processor.py` and `benchmarks/benchmark.py` and enforce 100% branch coverage over both modules via pytest-cov.
 
-Alternatively, to recreate a pinned dependency environment instead of using the flexible ranges in `pyproject.toml` (on macOS this requires macOS 15 or newer for the pinned OpenCV 5.1 wheel; on macOS 13 or 14, replace `opencv-python==5.1.0.95` with `opencv-python==4.14.0.94` in `requirements.txt` before installing):
+Alternatively, to recreate a pinned dependency environment instead of using the flexible ranges in `pyproject.toml` (on macOS this requires macOS 15 or newer for the pinned OpenCV 5.1 wheel; on macOS 13 on Apple silicon and macOS 14, replace `opencv-python==5.1.0.95` with `opencv-python==4.14.0.94` in `requirements.txt` before installing; Intel macOS 13 requires building OpenCV from source):
 
 ```bash
 pip install -r requirements.txt
