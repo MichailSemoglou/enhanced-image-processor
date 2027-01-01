@@ -252,7 +252,7 @@ def _gradient_magnitude(l_star: np.ndarray) -> np.ndarray:
 
 
 def _shannon_entropy_bits(bgr: np.ndarray) -> float:
-    gray = cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY)
+    gray = np.asarray(cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY), dtype=np.uint8)
     counts = np.bincount(gray.ravel(), minlength=256).astype(np.float64)
     total = float(counts.sum())
     if total <= 0.0:  # pragma: no cover - defensive; validated images are non-empty
