@@ -49,6 +49,8 @@ The local gate and CI test job only need the `dev` extra. Working with or execut
 pip install -e ".[dev,notebook]"
 ```
 
+Interactive execution also requires a Jupyter frontend such as JupyterLab (`pip install jupyterlab`); the headless command below works with the extra alone.
+
 `./scripts/check.sh` lints and format-checks the notebook through Ruff's notebook support; after editing it, run `ruff format benchmarks/benchmark.ipynb`. To execute the notebook headlessly from the repository root:
 
 ```bash

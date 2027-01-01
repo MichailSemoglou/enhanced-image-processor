@@ -140,10 +140,11 @@ if enhanced_image is not None:
     processor.save_image(enhanced_image, "mild_enhanced_input.jpg")
 ```
 
-Two parameters control the enhancement intensity:
+Two parameters shape the enhancement:
 
-- Decrease `clip_limit` (try values between 0.5 and 1.5 for milder effects).
-- Increase `tile_size` (try 12 or 16 for more gradual transitions).
+- Decrease `clip_limit` (try values between 0.5 and 1.5) for milder contrast limiting.
+- `tile_size` sets the number of tiles in each direction, so the CLAHE grid is `tile_size` by
+  `tile_size`; larger values use smaller tiles with more local contrast adaptation.
 
 ### Custom color space
 
@@ -210,7 +211,7 @@ Behavior notes:
 ## Parameters
 
 - `clip_limit` (float, default=2.0): Threshold for contrast limiting
-- `tile_size` (int, default=8): Size of the histogram equalization grid
+- `tile_size` (int, default=8): Number of tiles per direction for the histogram equalization grid
 - `color_space` (str, default=`LAB`): Color space for enhancement
 - `normalize_output` (bool, default=True): Min-max normalize the output values
 - `auto_optimize` (bool, default=False): Enable automatic parameter optimization
@@ -308,7 +309,9 @@ pip install -e ".[notebook]"
 pip install -e ".[dev,notebook]"
 ```
 
-Run the notebook interactively in Jupyter or execute it headlessly from the repository root:
+The extra includes the kernel and nbconvert tooling needed for headless execution. To run the notebook interactively, also install a Jupyter frontend such as JupyterLab or Jupyter Notebook (for example, `pip install jupyterlab`).
+
+Execute the notebook headlessly from the repository root:
 
 ```bash
 jupyter nbconvert --to notebook --execute benchmarks/benchmark.ipynb --output /tmp/benchmark_executed.ipynb

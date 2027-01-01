@@ -418,7 +418,9 @@ def measure_quality(original: np.ndarray, enhanced: np.ndarray) -> QualityBreakd
 
 def _load_bgr_image(image_path: str | Path) -> np.ndarray:
     path = Path(image_path)
-    image = cv2.imread(str(path))
+    # Match ImageProcessor.enhance_image: preserve source dtype and ignore EXIF
+    # orientation so non-uint8 inputs are rejected instead of silently converted.
+    image = cv2.imread(str(path), cv2.IMREAD_UNCHANGED)
     if image is None:
         raise RuntimeError(f"Failed to load benchmark image: {path}")
     if image.ndim != 3 or image.shape[2] != 3 or image.dtype != np.uint8:

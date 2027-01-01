@@ -6,6 +6,7 @@ import ast
 import importlib.util
 import json
 import math
+import struct
 import sys
 import warnings
 from datetime import datetime
@@ -604,6 +605,7 @@ def test_benchmark_notebook_supports_bundled_local_and_synthetic_image_sources()
     assert "benchmark.BUNDLED_IMAGE_PATH" in load_source
     assert "benchmark.make_synthetic_image(" in load_source
     assert "benchmark.write_benchmark_image(" in load_source
+    assert "benchmark._load_bgr_image(" in load_source
 
 
 def test_benchmark_notebook_cells_reference_expected_benchmark_apis() -> None:
@@ -716,6 +718,48 @@ def test_load_bgr_image_rejects_invalid_arrays(
 
     with pytest.raises(RuntimeError, match="Benchmark image must be a uint8 3-channel BGR image"):
         benchmark._load_bgr_image(tmp_path / "image.png")
+
+
+def write_exif_orientation_jpeg(path: Path, image: np.ndarray, orientation: int) -> Path:
+    """Write a JPEG and inject an EXIF orientation tag into its APP1 segment."""
+    assert cv2.imwrite(str(path), image), f"could not write test JPEG to {path}"
+    tiff = (
+        b"II*\x00"
+        + struct.pack("<I", 8)
+        + struct.pack("<H", 1)
+        + struct.pack("<HHI", 0x0112, 3, 1)
+        + struct.pack("<HH", orientation, 0)
+        + struct.pack("<I", 0)
+    )
+    payload = b"Exif\x00\x00" + tiff
+    app1 = b"\xff\xe1" + struct.pack(">H", len(payload) + 2) + payload
+    raw = path.read_bytes()
+    path.write_bytes(raw[:2] + app1 + raw[2:])
+    return path
+
+
+def test_load_bgr_image_rejects_real_16_bit_png(tmp_path: Path) -> None:
+    image = np.full((8, 8, 3), 10000, dtype=np.uint16)
+    image[:, :4] = 20000
+    path = tmp_path / "16bit.png"
+    assert cv2.imwrite(str(path), image)
+
+    with pytest.raises(RuntimeError, match="Benchmark image must be a uint8 3-channel BGR image"):
+        benchmark._load_bgr_image(path)
+
+
+def test_load_bgr_image_handles_exif_oriented_jpeg(tmp_path: Path) -> None:
+    image = np.zeros((64, 96, 3), dtype=np.uint8)
+    image[:, :48] = (10, 20, 30)
+    image[:, 48:] = (200, 180, 160)
+    path = write_exif_orientation_jpeg(tmp_path / "oriented.jpg", image, orientation=6)
+
+    assert cv2.imread(str(path)).shape == (96, 64, 3)
+    assert benchmark._load_bgr_image(path).shape == (64, 96, 3)
+
+    results = benchmark.score_color_spaces(path)
+    assert [result.color_space for result in results] == list(SUPPORTED_COLOR_SPACES)
+    assert all(math.isfinite(result.score) for result in results)
 
 
 def test_format_quality_caption_rejects_empty_results() -> None:
