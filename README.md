@@ -65,7 +65,7 @@ cd enhanced-image-processor
 pip install .
 ```
 
-Both routes install OpenCV, NumPy, and tqdm from the dependency list in `pyproject.toml`. On macOS, this resolves the OpenCV 5.1 wheel, which requires macOS 15 or newer. On macOS 13 on Apple silicon and macOS 14, run `pip install opencv-python==4.14.0.94` before installing the package to stay on a prebuilt OpenCV 4.14 wheel. Intel macOS 13 has no prebuilt wheel in the supported range and requires building OpenCV from source.
+Both routes install OpenCV, NumPy, and tqdm from the dependency list in `pyproject.toml`. On macOS 15 or newer, this resolves the OpenCV 5.1 wheel. On macOS 13 on Apple silicon and macOS 14, a clean install may select the OpenCV 5.1 source distribution and try to build it; run `pip install opencv-python==4.14.0.94` before installing the package to stay on a prebuilt OpenCV 4.14 wheel. Intel macOS 13 has no prebuilt wheel in the supported range and requires building OpenCV from source.
 
 For development, install in editable mode with the dev extras (pytest, pytest-cov, ruff, mypy, bandit, build, twine, and pip-audit):
 
