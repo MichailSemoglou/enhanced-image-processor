@@ -37,7 +37,7 @@ Before/after previews of the bundled 1920x1280 sample photo for every supported 
 ## Requirements
 
 - Python 3.10+
-- OpenCV 4.14 or newer (below 5)
+- OpenCV 4.14 or newer (below 6)
 - NumPy 2 or newer (below 3)
 - tqdm 4.67.1 or newer (below 5)
 

@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- Updated the CI and release workflow actions to `actions/checkout` v7.0.1, `actions/setup-python` v7.1.0, `actions/upload-artifact` v7.0.2, and `actions/download-artifact` v8.0.2.
+- Widened the `opencv-python` requirement to `>=4.14.0.94,<6` and updated the verified pin versions to `opencv-python==5.1.0.95` and `tqdm==4.70.2`.
+
 ## [1.0.0] - 2027-01-01
 
 First stable release.
