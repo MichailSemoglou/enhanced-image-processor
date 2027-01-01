@@ -12,9 +12,9 @@ source venv/bin/activate
 pip install -e ".[dev]"
 ```
 
-The dev extras install pytest, pytest-cov, Ruff 0.16 or newer, mypy, build, twine 7 or newer, and pip-audit 2.9 or newer. On Linux, OpenCV also needs the system libraries `libgl1` and `libglib2.0-0` (the CI workflow installs them with `apt-get`).
+The dev extras install pytest, pytest-cov, Ruff 0.16 or newer, mypy, bandit 1.9 or newer, build, twine 7 or newer, and pip-audit 2.9 or newer. On Linux, OpenCV also needs the system libraries `libgl1` and `libglib2.0-0` (the CI workflow installs them with `apt-get`).
 
-CI runs `pip-audit --skip-editable` in a separate audit job, and Dependabot checks Python dependencies and GitHub Actions weekly. Run `pip-audit -r requirements.txt` locally to check the pinned runtime dependencies.
+CI runs `bandit` in the test job and `pip-audit --skip-editable` in a separate audit job, and Dependabot checks Python dependencies and GitHub Actions weekly. Run `pip-audit -r requirements.txt` locally to check the pinned runtime dependencies.
 
 ## Local quality gate
 
@@ -24,12 +24,13 @@ Before opening a pull request, run the local gate from the repository root:
 ./scripts/check.sh
 ```
 
-It runs the same lint, format, type, and coverage-gated test checks as the CI test job (the packaging build and wheel smoke test remain a separate CI build job):
+It runs the same lint, format, type, security, and coverage-gated test checks as the CI test job (the packaging build and wheel smoke test remain a separate CI build job):
 
 ```bash
 ruff check .
 ruff format --check .
 mypy image_processor.py benchmarks/benchmark.py
+bandit -q image_processor.py benchmarks/benchmark.py
 pytest --cov --cov-branch --cov-fail-under=100 --cov-report=term-missing
 ```
 

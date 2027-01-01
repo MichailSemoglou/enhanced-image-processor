@@ -39,6 +39,7 @@ dev = [
     "pytest-cov>=7",
     "ruff>=0.16",
     "mypy>=1.11",
+    "bandit>=1.9",
     "build>=1.2",
     "twine>=7",
     "pip-audit>=2.9",

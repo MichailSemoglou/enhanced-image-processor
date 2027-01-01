@@ -66,7 +66,7 @@ pip install .
 
 Both routes install OpenCV, NumPy, and tqdm from the dependency list in `pyproject.toml`.
 
-For development, install in editable mode with the dev extras (pytest, pytest-cov, ruff, mypy, build, twine, and pip-audit):
+For development, install in editable mode with the dev extras (pytest, pytest-cov, ruff, mypy, bandit, build, twine, and pip-audit):
 
 ```bash
 python3 -m venv venv
@@ -74,7 +74,7 @@ source venv/bin/activate
 pip install -e ".[dev]"
 ```
 
-The local check gate (`./scripts/check.sh`) and CI enforce 100% branch coverage over `image_processor.py` and `benchmarks/benchmark.py` via pytest-cov.
+The local check gate (`./scripts/check.sh`) and CI run bandit over `image_processor.py` and `benchmarks/benchmark.py` and enforce 100% branch coverage over both modules via pytest-cov.
 
 Alternatively, to recreate a pinned dependency environment instead of using the flexible ranges in `pyproject.toml`:
 

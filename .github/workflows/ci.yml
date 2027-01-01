@@ -46,6 +46,9 @@ jobs:
       - name: Type check with mypy
         run: mypy image_processor.py benchmarks/benchmark.py
 
+      - name: Security scan with bandit
+        run: bandit -q image_processor.py benchmarks/benchmark.py
+
       - name: Run tests with coverage
         run: pytest --cov --cov-branch --cov-fail-under=100 --cov-report=term-missing
 
