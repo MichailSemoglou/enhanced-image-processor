@@ -1,0 +1,93 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "enhanced-image-processor"
+version = "1.0.0"
+description = "CLAHE-based image contrast enhancement with batch processing and a command-line interface."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Michail Semoglou" }]
+dependencies = [
+    "opencv-python>=4.14.0.94,<5",
+    "numpy>=2,<3",
+    "tqdm>=4.67.1,<5",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Multimedia :: Graphics",
+]
+
+[project.urls]
+Homepage = "https://github.com/MichailSemoglou/enhanced-image-processor"
+Repository = "https://github.com/MichailSemoglou/enhanced-image-processor"
+Issues = "https://github.com/MichailSemoglou/enhanced-image-processor/issues"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+    "pytest-cov>=7",
+    "ruff>=0.16",
+    "mypy>=1.11",
+    "build>=1.2",
+    "twine>=7",
+    "pip-audit>=2.9",
+]
+notebook = [
+    "matplotlib>=3.8",
+    "nbformat>=5",
+    "nbconvert>=7",
+    "nbclient>=0.6",
+    "ipykernel>=6",
+]
+
+[project.scripts]
+image-processor = "image_processor:main"
+
+# py.typed is intentionally omitted: the flat py-modules layout has no package
+# directory for a PEP 561 marker (typing uses inline annotations checked by mypy).
+[tool.setuptools]
+py-modules = ["image_processor"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+required-version = ">=0.16"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "C90"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+
+[tool.mypy]
+python_version = "3.10"
+disallow_untyped_defs = true
+ignore_missing_imports = true
+warn_unused_ignores = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.coverage.run]
+branch = true
+include = [
+    "*/image_processor.py",
+    "*/benchmarks/benchmark.py",
+]
+
+[tool.coverage.report]
+fail_under = 100
+show_missing = true
+exclude_also = ["if __name__ == .__main__.:"]
